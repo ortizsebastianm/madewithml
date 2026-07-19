@@ -29,3 +29,8 @@ clean: style
 .PHONY: notebook-evidence
 notebook-evidence:
 	python scripts/run_notebook_with_evidence.py notebooks/madewithml.ipynb
+
+# Testing
+.PHONY: test-non-training
+test-non-training:
+	python -m pytest -q tests/code tests/data tests/model

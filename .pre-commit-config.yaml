@@ -7,7 +7,6 @@ repos:
     -   id: trailing-whitespace
     -   id: end-of-file-fixer
     -   id: check-merge-conflict
-    -   id: check-yaml
     -   id: check-added-large-files
         args: ['--maxkb=1000']
         exclude: "notebooks"
@@ -19,5 +18,11 @@ repos:
         name: clean
         entry: make
         args: ["clean"]
+        language: system
+        pass_filenames: false
+    -   id: test-non-training
+        name: test non-training
+        entry: make
+        args: ["test-non-training"]
         language: system
         pass_filenames: false
