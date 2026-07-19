@@ -4,7 +4,6 @@ from pathlib import Path
 import numpy as np
 import pytest
 import torch
-from ray.train.torch import get_device
 
 from madewithml import utils
 
@@ -35,7 +34,8 @@ def test_pad_array():
     assert np.array_equal(utils.pad_array(arr), padded_arr)
 
 
-def test_collate_fn():
+def test_collate_fn(monkeypatch):
+    monkeypatch.setattr(utils, "get_device", lambda: torch.device("cpu"))
     batch = {
         "ids": np.array([[1, 2], [1, 2, 3]], dtype="object"),
         "masks": np.array([[1, 1], [1, 1, 1]], dtype="object"),
@@ -43,9 +43,9 @@ def test_collate_fn():
     }
     processed_batch = utils.collate_fn(batch)
     expected_batch = {
-        "ids": torch.as_tensor([[1, 2, 0], [1, 2, 3]], dtype=torch.int32, device=get_device()),
-        "masks": torch.as_tensor([[1, 1, 0], [1, 1, 1]], dtype=torch.int32, device=get_device()),
-        "targets": torch.as_tensor([3, 1], dtype=torch.int64, device=get_device()),
+        "ids": torch.as_tensor([[1, 2, 0], [1, 2, 3]], dtype=torch.int32),
+        "masks": torch.as_tensor([[1, 1, 0], [1, 1, 1]], dtype=torch.int32),
+        "targets": torch.as_tensor([3, 1], dtype=torch.int64),
     }
     for k in batch:
         assert torch.allclose(processed_batch[k], expected_batch[k])

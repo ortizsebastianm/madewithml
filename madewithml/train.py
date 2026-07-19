@@ -1,8 +1,7 @@
+import atexit
 import datetime
 import json
-import os
 import tempfile
-from typing import Tuple
 
 import numpy as np
 import ray
@@ -23,9 +22,8 @@ from ray.train import (
 from ray.train.torch import TorchTrainer
 from torch.nn.parallel.distributed import DistributedDataParallel
 from transformers import BertModel
-from typing_extensions import Annotated
 
-from madewithml import data, utils
+from madewithml import data, runtime, utils
 from madewithml.config import EFS_DIR, MLFLOW_TRACKING_URI, logger
 from madewithml.models import FinetunedLLM
 
@@ -70,7 +68,7 @@ def train_step(
 
 def eval_step(
     ds: Dataset, batch_size: int, model: nn.Module, num_classes: int, loss_fn: torch.nn.modules.loss._WeightedLoss
-) -> Tuple[float, np.array, np.array]:  # pragma: no cover, tested via train workload
+) -> tuple[float, np.array, np.array]:  # pragma: no cover, tested via train workload
     """Eval step.
 
     Args:
@@ -150,16 +148,16 @@ def train_loop_per_worker(config: dict) -> None:  # pragma: no cover, tested via
 
 @app.command()
 def train_model(
-    experiment_name: Annotated[str, typer.Option(help="name of the experiment for this training workload.")] = None,
-    dataset_loc: Annotated[str, typer.Option(help="location of the dataset.")] = None,
-    train_loop_config: Annotated[str, typer.Option(help="arguments to use for training.")] = None,
-    num_workers: Annotated[int, typer.Option(help="number of workers to use for training.")] = 1,
-    cpu_per_worker: Annotated[int, typer.Option(help="number of CPUs to use per worker.")] = 1,
-    gpu_per_worker: Annotated[int, typer.Option(help="number of GPUs to use per worker.")] = 0,
-    num_samples: Annotated[int, typer.Option(help="number of samples to use from dataset.")] = None,
-    num_epochs: Annotated[int, typer.Option(help="number of epochs to train for.")] = 1,
-    batch_size: Annotated[int, typer.Option(help="number of samples per batch.")] = 256,
-    results_fp: Annotated[str, typer.Option(help="filepath to save results to.")] = None,
+    experiment_name: str = typer.Option("llm", help="name of the experiment for this training workload."),
+    dataset_loc: str = typer.Option(None, help="location of the dataset."),
+    train_loop_config: str = typer.Option(None, help="arguments to use for training."),
+    num_workers: int = typer.Option(1, help="number of workers to use for training."),
+    cpu_per_worker: int = typer.Option(runtime.CPUS_PER_WORKER, help="number of CPUs to use per worker."),
+    gpu_per_worker: int = typer.Option(runtime.GPUS_PER_WORKER, help="number of GPUs to use per worker."),
+    num_samples: int = typer.Option(None, help="number of samples to use from dataset."),
+    num_epochs: int = typer.Option(runtime.NUM_EPOCHS, help="number of epochs to train for."),
+    batch_size: int = typer.Option(runtime.BATCH_SIZE, help="number of samples per batch."),
+    results_fp: str = typer.Option(None, help="filepath to save results to."),
 ) -> ray.air.result.Result:
     """Main train function to train our model as a distributed workload.
 
@@ -181,7 +179,11 @@ def train_model(
     Returns:
         ray.air.result.Result: training results.
     """
-    # Set up
+    # Set up local Ray only when this command is not already running in a Ray context.
+    if not ray.is_initialized():
+        runtime.initialize_ray()
+        atexit.register(runtime.shutdown_ray)
+
     train_loop_config = json.loads(train_loop_config)
     train_loop_config["num_samples"] = num_samples
     train_loop_config["num_epochs"] = num_epochs
@@ -255,7 +257,4 @@ def train_model(
 
 
 if __name__ == "__main__":  # pragma: no cover, application
-    if ray.is_initialized():
-        ray.shutdown()
-    ray.init(runtime_env={"env_vars": {"GITHUB_USERNAME": os.environ["GITHUB_USERNAME"]}})
     app()

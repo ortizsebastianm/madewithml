@@ -10,7 +10,7 @@ from transformers import BertModel
 
 class FinetunedLLM(nn.Module):
     def __init__(self, llm, dropout_p, embedding_dim, num_classes):
-        super(FinetunedLLM, self).__init__()
+        super().__init__()
         self.llm = llm
         self.dropout_p = dropout_p
         self.embedding_dim = embedding_dim
@@ -50,10 +50,13 @@ class FinetunedLLM(nn.Module):
         torch.save(self.state_dict(), os.path.join(dp, "model.pt"))
 
     @classmethod
-    def load(cls, args_fp, state_dict_fp):
-        with open(args_fp, "r") as fp:
+    def load(cls, args_fp, state_dict_fp, device=None):
+        with open(args_fp) as fp:
             kwargs = json.load(fp=fp)
+        device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         llm = BertModel.from_pretrained("allenai/scibert_scivocab_uncased", return_dict=False)
         model = cls(llm=llm, **kwargs)
-        model.load_state_dict(torch.load(state_dict_fp, map_location=torch.device("cpu")))
+        state_dict = torch.load(state_dict_fp, map_location=torch.device("cpu"))
+        model.load_state_dict(state_dict)
+        model.to(device)
         return model

@@ -1,25 +1,19 @@
+import atexit
 import datetime
 import json
-import os
 
 import ray
 import typer
 from ray import tune
-from ray.air.config import (
-    CheckpointConfig,
-    DatasetConfig,
-    RunConfig,
-    ScalingConfig,
-)
 from ray.air.integrations.mlflow import MLflowLoggerCallback
+from ray.train import CheckpointConfig, DataConfig, RunConfig, ScalingConfig
 from ray.train.torch import TorchTrainer
 from ray.tune import Tuner
 from ray.tune.schedulers import AsyncHyperBandScheduler
 from ray.tune.search import ConcurrencyLimiter
 from ray.tune.search.hyperopt import HyperOptSearch
-from typing_extensions import Annotated
 
-from madewithml import data, train, utils
+from madewithml import data, runtime, train, utils
 from madewithml.config import EFS_DIR, MLFLOW_TRACKING_URI, logger
 
 # Initialize Typer CLI app
@@ -28,17 +22,17 @@ app = typer.Typer()
 
 @app.command()
 def tune_models(
-    experiment_name: Annotated[str, typer.Option(help="name of the experiment for this training workload.")] = None,
-    dataset_loc: Annotated[str, typer.Option(help="location of the dataset.")] = None,
-    initial_params: Annotated[str, typer.Option(help="initial config for the tuning workload.")] = None,
-    num_workers: Annotated[int, typer.Option(help="number of workers to use for training.")] = 1,
-    cpu_per_worker: Annotated[int, typer.Option(help="number of CPUs to use per worker.")] = 1,
-    gpu_per_worker: Annotated[int, typer.Option(help="number of GPUs to use per worker.")] = 0,
-    num_runs: Annotated[int, typer.Option(help="number of runs in this tuning experiment.")] = 1,
-    num_samples: Annotated[int, typer.Option(help="number of samples to use from dataset.")] = None,
-    num_epochs: Annotated[int, typer.Option(help="number of epochs to train for.")] = 1,
-    batch_size: Annotated[int, typer.Option(help="number of samples per batch.")] = 256,
-    results_fp: Annotated[str, typer.Option(help="filepath to save results to.")] = None,
+    experiment_name: str = typer.Option("llm", help="name of the experiment for this training workload."),
+    dataset_loc: str = typer.Option(None, help="location of the dataset."),
+    initial_params: str = typer.Option(None, help="initial config for the tuning workload."),
+    num_workers: int = typer.Option(1, help="number of workers to use for training."),
+    cpu_per_worker: int = typer.Option(runtime.CPUS_PER_WORKER, help="number of CPUs to use per worker."),
+    gpu_per_worker: int = typer.Option(runtime.GPUS_PER_WORKER, help="number of GPUs to use per worker."),
+    num_runs: int = typer.Option(10, help="number of runs in this tuning experiment."),
+    num_samples: int = typer.Option(None, help="number of samples to use from dataset."),
+    num_epochs: int = typer.Option(runtime.NUM_EPOCHS, help="number of epochs to train for."),
+    batch_size: int = typer.Option(runtime.BATCH_SIZE, help="number of samples per batch."),
+    results_fp: str = typer.Option(None, help="filepath to save results to."),
 ) -> ray.tune.result_grid.ResultGrid:
     """Hyperparameter tuning experiment.
 
@@ -61,7 +55,10 @@ def tune_models(
     Returns:
         ray.tune.result_grid.ResultGrid: results of the tuning experiment.
     """
-    # Set up
+    if not ray.is_initialized():
+        runtime.initialize_ray()
+        atexit.register(runtime.shutdown_ray)
+
     utils.set_seeds()
     train_loop_config = {}
     train_loop_config["num_samples"] = num_samples
@@ -82,10 +79,8 @@ def tune_models(
     train_loop_config["num_classes"] = len(tags)
 
     # Dataset config
-    dataset_config = {
-        "train": DatasetConfig(fit=False, transform=False, randomize_block_order=False),
-        "val": DatasetConfig(fit=False, transform=False, randomize_block_order=False),
-    }
+    options = ray.data.ExecutionOptions(preserve_order=True)
+    dataset_config = DataConfig(datasets_to_split=["train"], execution_options=options)
 
     # Preprocess
     preprocessor = data.CustomPreprocessor()
@@ -138,7 +133,7 @@ def tune_models(
     # Scheduler
     scheduler = AsyncHyperBandScheduler(
         max_t=train_loop_config["num_epochs"],  # max epoch (<time_attr>) per trial
-        grace_period=1,  # min epoch (<time_attr>) per trial
+        grace_period=5,  # min epoch (<time_attr>) per trial
     )
 
     # Tune config
@@ -174,7 +169,4 @@ def tune_models(
 
 
 if __name__ == "__main__":  # pragma: no cover, application
-    if ray.is_initialized():
-        ray.shutdown()
-    ray.init(runtime_env={"env_vars": {"GITHUB_USERNAME": os.environ["GITHUB_USERNAME"]}})
     app()

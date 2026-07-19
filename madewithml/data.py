@@ -1,17 +1,17 @@
 import re
-from typing import Dict, List, Tuple
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
-import ray
-from ray.data import Dataset
 from sklearn.model_selection import train_test_split
-from transformers import BertTokenizer
 
 from madewithml.config import STOPWORDS
 
+if TYPE_CHECKING:
+    from ray.data import Dataset
 
-def load_data(dataset_loc: str, num_samples: int = None) -> Dataset:
+
+def load_data(dataset_loc: str, num_samples: int = None) -> "Dataset":
     """Load data from source into a Ray Dataset.
 
     Args:
@@ -21,6 +21,8 @@ def load_data(dataset_loc: str, num_samples: int = None) -> Dataset:
     Returns:
         Dataset: Our dataset represented by a Ray Dataset.
     """
+    import ray
+
     ds = ray.data.read_csv(dataset_loc)
     ds = ds.random_shuffle(seed=1234)
     ds = ray.data.from_items(ds.take(num_samples)) if num_samples else ds
@@ -28,12 +30,12 @@ def load_data(dataset_loc: str, num_samples: int = None) -> Dataset:
 
 
 def stratify_split(
-    ds: Dataset,
+    ds: "Dataset",
     stratify: str,
     test_size: float,
     shuffle: bool = True,
     seed: int = 1234,
-) -> Tuple[Dataset, Dataset]:
+) -> tuple["Dataset", "Dataset"]:
     """Split a dataset into train and test splits with equal
     amounts of data points from each class in the column we
     want to stratify on.
@@ -74,7 +76,7 @@ def stratify_split(
     return train_ds, test_ds
 
 
-def clean_text(text: str, stopwords: List = STOPWORDS) -> str:
+def clean_text(text: str, stopwords: list = STOPWORDS) -> str:
     """Clean raw text string.
 
     Args:
@@ -101,7 +103,7 @@ def clean_text(text: str, stopwords: List = STOPWORDS) -> str:
     return text
 
 
-def tokenize(batch: Dict) -> Dict:
+def tokenize(batch: dict) -> dict:
     """Tokenize the text input in our batch using a tokenizer.
 
     Args:
@@ -110,12 +112,20 @@ def tokenize(batch: Dict) -> Dict:
     Returns:
         Dict: batch of data with the results of tokenization (`input_ids` and `attention_mask`) on the text inputs.
     """
+    from transformers import BertTokenizer
+
     tokenizer = BertTokenizer.from_pretrained("allenai/scibert_scivocab_uncased", return_dict=False)
-    encoded_inputs = tokenizer(batch["text"].tolist(), return_tensors="np", padding="longest")
+    encoded_inputs = tokenizer(
+        batch["text"].tolist(),
+        return_tensors="np",
+        padding="longest",
+        truncation=True,
+        max_length=128,
+    )
     return dict(ids=encoded_inputs["input_ids"], masks=encoded_inputs["attention_mask"], targets=np.array(batch["tag"]))
 
 
-def preprocess(df: pd.DataFrame, class_to_index: Dict) -> Dict:
+def preprocess(df: pd.DataFrame, class_to_index: dict) -> dict:
     """Preprocess the data in our dataframe.
 
     Args:

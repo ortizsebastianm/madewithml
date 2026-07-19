@@ -1,14 +1,12 @@
 import argparse
-import os
 from http import HTTPStatus
-from typing import Dict
 
 import ray
 from fastapi import FastAPI
 from ray import serve
 from starlette.requests import Request
 
-from madewithml import evaluate, predict
+from madewithml import evaluate, predict, runtime
 from madewithml.config import MLFLOW_TRACKING_URI, mlflow
 
 # Define application
@@ -19,7 +17,7 @@ app = FastAPI(
 )
 
 
-@serve.deployment(num_replicas="1", ray_actor_options={"num_cpus": 8, "num_gpus": 0})
+@serve.deployment(num_replicas="1", ray_actor_options={"num_cpus": 2, "num_gpus": 0})
 @serve.ingress(app)
 class ModelDeployment:
     def __init__(self, run_id: str, threshold: int = 0.9):
@@ -28,10 +26,10 @@ class ModelDeployment:
         self.threshold = threshold
         mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)  # so workers have access to model registry
         best_checkpoint = predict.get_best_checkpoint(run_id=run_id)
-        self.predictor = predict.TorchPredictor.from_checkpoint(best_checkpoint)
+        self.predictor = predict.TorchPredictor.from_checkpoint(best_checkpoint, device="cpu")
 
     @app.get("/")
-    def _index(self) -> Dict:
+    def _index(self) -> dict:
         """Health check."""
         response = {
             "message": HTTPStatus.OK.phrase,
@@ -41,12 +39,12 @@ class ModelDeployment:
         return response
 
     @app.get("/run_id/")
-    def _run_id(self) -> Dict:
+    def _run_id(self) -> dict:
         """Get the run ID."""
         return {"run_id": self.run_id}
 
     @app.post("/evaluate/")
-    async def _evaluate(self, request: Request) -> Dict:
+    async def _evaluate(self, request: Request) -> dict:
         data = await request.json()
         results = evaluate.evaluate(run_id=self.run_id, dataset_loc=data.get("dataset"))
         return {"results": results}
@@ -72,5 +70,8 @@ if __name__ == "__main__":
     parser.add_argument("--run_id", help="run ID to use for serving.")
     parser.add_argument("--threshold", type=float, default=0.9, help="threshold for `other` class.")
     args = parser.parse_args()
-    ray.init(runtime_env={"env_vars": {"GITHUB_USERNAME": os.environ["GITHUB_USERNAME"]}})
-    serve.run(ModelDeployment.bind(run_id=args.run_id, threshold=args.threshold))
+    runtime.initialize_ray()
+    try:
+        serve.run(ModelDeployment.bind(run_id=args.run_id, threshold=args.threshold))
+    finally:
+        runtime.shutdown_ray()

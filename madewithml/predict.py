@@ -1,26 +1,29 @@
+import atexit
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Dict, Iterable, List
+from typing import Any
 from urllib.parse import urlparse
 
 import numpy as np
 import ray
+import torch
 import typer
 from numpyencoder import NumpyEncoder
 from ray.air import Result
 from ray.train.torch.torch_checkpoint import TorchCheckpoint
-from typing_extensions import Annotated
 
+from madewithml import runtime
 from madewithml.config import logger, mlflow
 from madewithml.data import CustomPreprocessor
 from madewithml.models import FinetunedLLM
-from madewithml.utils import collate_fn
+from madewithml.utils import pad_array
 
 # Initialize Typer CLI app
 app = typer.Typer()
 
 
-def decode(indices: Iterable[Any], index_to_class: Dict) -> List:
+def decode(indices: Iterable[Any], index_to_class: dict) -> list:
     """Decode indices to labels.
 
     Args:
@@ -33,7 +36,7 @@ def decode(indices: Iterable[Any], index_to_class: Dict) -> List:
     return [index_to_class[index] for index in indices]
 
 
-def format_prob(prob: Iterable, index_to_class: Dict) -> Dict:
+def format_prob(prob: Iterable, index_to_class: dict) -> dict:
     """Format probabilities to a dictionary mapping class label to probability.
 
     Args:
@@ -55,29 +58,53 @@ class TorchPredictor:
         self.model = model
         self.model.eval()
 
+    def collate(self, batch):
+        batch = batch.copy()
+        batch["ids"] = pad_array(batch["ids"])
+        batch["masks"] = pad_array(batch["masks"])
+        dtypes = {"ids": torch.int32, "masks": torch.int32, "targets": torch.int64}
+        device = next(self.model.parameters()).device
+        return {key: torch.as_tensor(array, dtype=dtypes[key], device=device) for key, array in batch.items()}
+
     def __call__(self, batch):
-        results = self.model.predict(collate_fn(batch))
+        results = self.model.predict(self.collate(batch))
         return {"output": results}
 
     def predict_proba(self, batch):
-        results = self.model.predict_proba(collate_fn(batch))
+        results = self.model.predict_proba(self.collate(batch))
         return {"output": results}
+
+    def predict_dataset(self, ds, batch_size=32):
+        outputs = []
+        for batch in ds.iter_batches(batch_size=batch_size, batch_format="numpy"):
+            outputs.append(self.model.predict(self.collate(batch)))
+        return np.concatenate(outputs) if outputs else np.array([])
+
+    def predict_proba_dataset(self, ds, batch_size=32):
+        outputs = []
+        for batch in ds.iter_batches(batch_size=batch_size, batch_format="numpy"):
+            outputs.append(self.model.predict_proba(self.collate(batch)))
+        return np.concatenate(outputs) if outputs else np.empty((0, self.model.num_classes))
 
     def get_preprocessor(self):
         return self.preprocessor
 
     @classmethod
-    def from_checkpoint(cls, checkpoint):
+    def from_checkpoint(cls, checkpoint, device=None):
         metadata = checkpoint.get_metadata()
         preprocessor = CustomPreprocessor(class_to_index=metadata["class_to_index"])
-        model = FinetunedLLM.load(Path(checkpoint.path, "args.json"), Path(checkpoint.path, "model.pt"))
+        model = FinetunedLLM.load(
+            Path(checkpoint.path, "args.json"),
+            Path(checkpoint.path, "model.pt"),
+            device=device or runtime.INFERENCE_DEVICE,
+        )
         return cls(preprocessor=preprocessor, model=model)
 
 
 def predict_proba(
     ds: ray.data.dataset.Dataset,
     predictor: TorchPredictor,
-) -> List:  # pragma: no cover, tested with inference workload
+) -> list:  # pragma: no cover, tested with inference workload
     """Predict tags (with probabilities) for input data from a dataframe.
 
     Args:
@@ -89,8 +116,7 @@ def predict_proba(
     """
     preprocessor = predictor.get_preprocessor()
     preprocessed_ds = preprocessor.transform(ds)
-    outputs = preprocessed_ds.map_batches(predictor.predict_proba)
-    y_prob = np.array([d["output"] for d in outputs.take_all()])
+    y_prob = predictor.predict_proba_dataset(preprocessed_ds)
     results = []
     for i, prob in enumerate(y_prob):
         tag = preprocessor.index_to_class[prob.argmax()]
@@ -99,7 +125,11 @@ def predict_proba(
 
 
 @app.command()
-def get_best_run_id(experiment_name: str = "", metric: str = "", mode: str = "") -> str:  # pragma: no cover, mlflow logic
+def get_best_run_id(
+    experiment_name: str = typer.Option("llm", help="experiment to search"),
+    metric: str = typer.Option("val_loss", help="metric to order by"),
+    mode: str = typer.Option("ASC", help="sort direction (ASC or DESC)"),
+) -> str:  # pragma: no cover, mlflow logic
     """Get the best run_id from an MLflow experiment.
 
     Args:
@@ -135,10 +165,10 @@ def get_best_checkpoint(run_id: str) -> TorchCheckpoint:  # pragma: no cover, ml
 
 @app.command()
 def predict(
-    run_id: Annotated[str, typer.Option(help="id of the specific run to load from")] = None,
-    title: Annotated[str, typer.Option(help="project title")] = None,
-    description: Annotated[str, typer.Option(help="project description")] = None,
-) -> Dict:  # pragma: no cover, tested with inference workload
+    run_id: str = typer.Option(None, help="id of the specific run to load from"),
+    title: str = typer.Option(None, help="project title"),
+    description: str = typer.Option(None, help="project description"),
+) -> dict:  # pragma: no cover, tested with inference workload
     """Predict the tag for a project given it's title and description.
 
     Args:
@@ -149,7 +179,10 @@ def predict(
     Returns:
         Dict: prediction results for the input data.
     """
-    # Load components
+    if not ray.is_initialized():
+        runtime.initialize_ray()
+        atexit.register(runtime.shutdown_ray)
+
     best_checkpoint = get_best_checkpoint(run_id=run_id)
     predictor = TorchPredictor.from_checkpoint(best_checkpoint)
 

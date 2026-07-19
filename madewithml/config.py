@@ -7,20 +7,22 @@ from pathlib import Path
 import mlflow
 
 # Directories
-ROOT_DIR = Path(__file__).parent.parent.absolute()
+ROOT_DIR = Path(__file__).resolve().parent.parent
 LOGS_DIR = Path(ROOT_DIR, "logs")
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
-EFS_DIR = Path(f"/efs/shared_storage/madewithml/{os.environ.get('GITHUB_USERNAME', '')}")
-try:
-    Path(EFS_DIR).mkdir(parents=True, exist_ok=True)
-except OSError:
+if os.environ.get("MADEWITHML_STORAGE_DIR"):
+    EFS_DIR = Path(os.environ["MADEWITHML_STORAGE_DIR"])
+elif Path("/efs/shared_storage").exists():
+    EFS_DIR = Path("/efs/shared_storage/madewithml", os.environ.get("GITHUB_USERNAME", "SORTIZ"))
+else:
     EFS_DIR = Path(ROOT_DIR, "efs")
-    Path(EFS_DIR).mkdir(parents=True, exist_ok=True)
+EFS_DIR = EFS_DIR.expanduser().resolve()
+EFS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Config MLflow
-MODEL_REGISTRY = Path(f"{EFS_DIR}/mlflow")
-Path(MODEL_REGISTRY).mkdir(parents=True, exist_ok=True)
-MLFLOW_TRACKING_URI = "file://" + str(MODEL_REGISTRY.absolute())
+MODEL_REGISTRY = Path(EFS_DIR, "mlflow")
+MODEL_REGISTRY.mkdir(parents=True, exist_ok=True)
+MLFLOW_TRACKING_URI = MODEL_REGISTRY.as_uri()
 mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 
 # Logger

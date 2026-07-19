@@ -1,0 +1,912 @@
+<mxfile host="Electron" pages="6">
+  <diagram name="Vista general" id="vista-general-notebook">
+    <mxGraphModel dx="1768" dy="1048" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#172554;" value="notebooks/madewithml.ipynb - vista general" vertex="1">
+          <mxGeometry height="40" width="920" x="340" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#475569;" value="Flujo end-to-end para clasificar proyectos Made With ML: datos -&gt; modelo -&gt; experimentos -&gt; evaluacion -&gt; serving" vertex="1">
+          <mxGeometry height="30" width="920" x="340" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="setup" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#0c4a6e;fontStyle=1;arcSize=8;spacing=10;" value="Setup&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Imports, GPU/CUDA, Ray, paths, storage&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="190" x="70" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="data-ingestion" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;arcSize=8;spacing=10;" value="Data ingestion&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;CSV remoto/local -&gt; pandas / Ray Dataset&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="210" x="330" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="data-splitting" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;arcSize=8;spacing=10;" value="Data splitting&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Train / validation / test con estratificacion&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="210" x="610" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="eda" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;arcSize=8;spacing=10;" value="EDA&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Distribucion de tags, tokens frecuentes, inspeccion de clases&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="230" x="890" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="preprocessing" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="Preprocessing&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Feature engineering, limpieza, label encoding, tokenizer SciBERT, Ray map_batches&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="270" x="1190" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="train-setup" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="Training setup&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Seeds, load_data, CustomPreprocessor&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="230" x="190" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="model" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="Model&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;SciBERT + dropout + classifier head&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="490" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="batching" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="Batching&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Padding, collate_fn, torch tensors, device&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="780" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="train-loop" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="Training loop&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;train_step, eval_step, class weights, checkpointing&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="250" x="1070" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ray-trainer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="Entrenamiento base con Ray TorchTrainer&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;ScalingConfig, RunConfig, fit(), metrics dataframe, best checkpoint&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="300" x="400" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="tracking" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fae8ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;arcSize=8;spacing=10;" value="Experiment tracking&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;MLflow callbacks, experiment runs, sorted metrics, loading checkpoints&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="270" x="190" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="tuning" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fae8ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;arcSize=8;spacing=10;" value="Tuning con Ray Tune&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Varias configs del entrenamiento, search space, scheduler, best trial&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="270" x="1060" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="Evaluation&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Precision/recall/F1, confusion matrix, confidence learning, slices, LIME, behavioral tests&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="320" x="1010" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="serving" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="Serving&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Batch inference, FastAPI + Ray Serve, threshold/custom logic&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="260" x="1400" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="artifact-data" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Artefactos de datos&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;df, train_df, val_df, test_df, Ray Datasets&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="230" x="240" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="artifact-checkpoint" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Artefactos de modelo&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;best_checkpoint, TorchPredictor, metricas&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="260" x="620" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="future-pages" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;dashed=1;arcSize=8;spacing=10;align=left;" value="Hojas de detalle&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Creada: Data &amp; preprocessing&lt;br&gt;Creada: Training internals&lt;br&gt;Creada: Experiment tracking &amp; tuning&lt;br&gt;Creada: Evaluation diagnostics&lt;br&gt;Creada: Serving path&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="330" x="70" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#334155;arcSize=8;spacing=10;align=left;" value="Leyenda&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Verde: datos | Morado/Azul: entrenamiento | Magenta: experimentos | Naranja: evaluacion | Rojo: serving&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="330" x="1180" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="e-setup-data" edge="1" parent="1" source="setup" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="data-ingestion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-data-split" edge="1" parent="1" source="data-ingestion" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="data-splitting" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-split-eda" edge="1" parent="1" source="data-splitting" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="eda" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-eda-preprocess" edge="1" parent="1" source="eda" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="preprocessing" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-pre-data-artifact" edge="1" parent="1" source="preprocessing" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#94a3b8;" target="artifact-data" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1325" y="310" />
+              <mxPoint x="545" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-data-train-setup" edge="1" parent="1" source="artifact-data" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="train-setup" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-train-model" edge="1" parent="1" source="train-setup" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="model" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-model-batching" edge="1" parent="1" source="model" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="batching" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-batching-loop" edge="1" parent="1" source="batching" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="train-loop" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-loop-trainer" edge="1" parent="1" source="train-loop" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="ray-trainer" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-trainer-artifact" edge="1" parent="1" source="ray-trainer" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="artifact-checkpoint" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-trainer-tracking" edge="1" parent="1" source="ray-trainer" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="tracking" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-train-loop-tuning" edge="1" parent="1" source="train-loop" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="tuning" value="ruta alternativa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-artifact-eval" edge="1" parent="1" source="artifact-checkpoint" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="evaluation" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-eval-serving" edge="1" parent="1" source="evaluation" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="serving" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-tuning-artifact" edge="1" parent="1" source="tuning" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#a855f7;fontColor=#701a75;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="artifact-checkpoint" value="best trial / checkpoint">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-tracking-eval" edge="1" parent="1" source="tracking" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#a855f7;fontColor=#701a75;fontSize=11;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="evaluation" value="checkpoint/run_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gyUOKM2UqCt2p3UtwKHZ-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="para registrar experimentos con ML flow" vertex="1">
+          <mxGeometry height="30" width="60" x="100" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="gyUOKM2UqCt2p3UtwKHZ-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="para probar multiples configuraciones con Ray Tune" vertex="1">
+          <mxGeometry height="30" width="60" x="1360" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="gyUOKM2UqCt2p3UtwKHZ-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="para medir y diagnosticar modelo" vertex="1">
+          <mxGeometry height="30" width="60" x="1140" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="gyUOKM2UqCt2p3UtwKHZ-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="el modelo entrenado se usa para inferencia batch y para una API online con FastApi y Ray Serve" vertex="1">
+          <mxGeometry height="30" width="130" x="1470" y="840" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Data &amp; preprocessing" id="data-preprocessing-detail">
+    <mxGraphModel dx="1664" dy="986" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dp-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#172554;" value="Data &amp; preprocessing - detalle" vertex="1">
+          <mxGeometry height="40" width="980" x="360" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#475569;" value="Como el notebook pasa de CSV crudo a datasets tokenizados listos para entrenamiento" vertex="1">
+          <mxGeometry height="30" width="980" x="360" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-source" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Dataset source&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;datasets/dataset.csv si existe; si no, CSV remoto de Made-With-ML&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="250" x="85" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-raw-fields" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#334155;fontStyle=1;arcSize=8;spacing=10;" value="Columnas crudas&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;id, created_on, title, description, tag&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="230" x="550" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-question" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#0891b2;fontColor=#164e63;fontStyle=1;arcSize=8;spacing=10;" value="Pregunta guia&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Convertir cada proyecto en texto + label numerico para clasificacion multiclase&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="290" x="830" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-pandas-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;rounded=0;" value="Ruta exploratoria en pandas" vertex="1">
+          <mxGeometry height="430" width="620" x="70" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-pd-load" parent="dp-pandas-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;arcSize=8;spacing=10;" value="pd.read_csv(DATASET_LOC)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Carga inicial a df para inspeccion rapida&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="210" x="35" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-pd-split" parent="dp-pandas-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;arcSize=8;spacing=10;" value="train_test_split&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;train_df / val_df con stratify=df.tag, test_size=0.2&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="250" x="330" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-pd-eda" parent="dp-pandas-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;arcSize=8;spacing=10;" value="EDA&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;value_counts, tag distribution, word clouds por clase&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="35" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-feature" parent="dp-pandas-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="Feature engineering&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;text = title + description&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="360" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-clean-text" parent="dp-pandas-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="clean_text(text)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;lowercase, stopwords, stemming, regex cleanup&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="35" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-clean-df" parent="dp-pandas-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="Clean DataFrame&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;drop id/created_on/title/description, drop null tag, conservar text/tag&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="275" x="295" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-pd-load-split" edge="1" parent="dp-pandas-lane" source="dp-pd-load" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#16a34a;" target="dp-pd-split" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-pd-load-eda" edge="1" parent="dp-pandas-lane" source="dp-pd-load" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#16a34a;" target="dp-pd-eda" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-pd-eda-feature" edge="1" parent="dp-pandas-lane" source="dp-pd-eda" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#ca8a04;fontColor=#713f12;fontSize=11;" target="dp-feature" value="insights">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-feature-clean" edge="1" parent="dp-pandas-lane" source="dp-feature" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#7c3aed;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="dp-clean-text" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="290" />
+              <mxPoint x="140" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dp-e-clean-df" edge="1" parent="dp-pandas-lane" source="dp-clean-text" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#7c3aed;" target="dp-clean-df" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-label-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#fff7ed;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;rounded=0;" value="Contratos compartidos" vertex="1">
+          <mxGeometry height="500" width="370" x="790" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-label-map" parent="dp-label-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="Label encoding&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;tags = train_df.tag.unique(); class_to_index; index_to_class&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="280" x="45" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-tokenizer" parent="dp-label-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="Tokenizer SciBERT&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;BertTokenizer allenai/scibert_scivocab_uncased&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="280" x="45" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-preprocess-fn" parent="dp-label-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="preprocess(df, class_to_index)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Empaqueta feature engineering, limpieza, label encoding y tokenize&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="280" x="45" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-label-tokenizer" edge="1" parent="dp-label-lane" source="dp-label-map" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;" target="dp-tokenizer" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-tokenizer-preprocess" edge="1" parent="dp-label-lane" source="dp-tokenizer" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;" target="dp-preprocess-fn" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y5cnJMTFx4WiCSi28snh-1" parent="dp-label-lane" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="convierte cada fila en un registro preparado para el modelo" vertex="1">
+          <mxGeometry height="30" width="150" x="160" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-ray-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;rounded=0;" value="Ruta distribuida con Ray" vertex="1">
+          <mxGeometry height="510" width="330" x="1320" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-ray-read" parent="dp-ray-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="ray.data.read_csv&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;ds + random_shuffle(seed=1234)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="260" x="40" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-ray-split" parent="dp-ray-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="stratify_split(ds)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;train_ds / val_ds con stratify=&#39;tag&#39;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="260" x="40" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-map-batches" parent="dp-ray-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="map_batches(preprocess)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;batch_format=&#39;pandas&#39;, fn_kwargs={class_to_index}&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="260" x="40" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-sample-ds" parent="dp-ray-lane" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="sample_ds / processed_ds&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;ids, masks, targets; entrada del batching y entrenamiento&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="260" x="40" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-ray-read-split" edge="1" parent="dp-ray-lane" source="dp-ray-read" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="dp-ray-split" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-ray-split-map" edge="1" parent="dp-ray-lane" source="dp-ray-split" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="dp-map-batches" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-map-output" edge="1" parent="dp-ray-lane" source="dp-map-batches" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="dp-sample-ds" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-output" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;fontStyle=1;arcSize=8;spacing=10;" value="Contrato de salida para training&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Cada fila queda como texto limpio + tag numerico + ids/masks tokenizados; luego collate_fn hace padding por batch&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="520" x="1150" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#334155;dashed=1;arcSize=8;spacing=10;align=left;" value="Nota de lectura&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;La ruta pandas ayuda a entender y probar. La ruta Ray es la que escala y alimenta el entrenamiento posterior.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="370" x="70" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-source-raw" edge="1" parent="1" source="dp-source" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="dp-raw-fields" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-raw-question" edge="1" parent="1" source="dp-raw-fields" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="dp-question" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-source-pd" edge="1" parent="1" source="dp-source" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#16a34a;" target="dp-pd-load" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-split-label" edge="1" parent="1" source="dp-pd-split" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#ea580c;fontColor=#7c2d12;fontSize=11;" target="dp-label-map" value="tags de train_df">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-clean-label" edge="1" parent="1" source="dp-clean-df" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#ea580c;fontColor=#7c2d12;fontSize=11;" target="dp-label-map" value="tag -&gt; target">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-source-ray" edge="1" parent="1" source="dp-source" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="dp-ray-read" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-preprocess-map" edge="1" parent="1" source="dp-preprocess-fn" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=11;" target="dp-map-batches" value="funcion aplicada por batches">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dp-e-sample-training-contract" edge="1" parent="1" source="dp-sample-ds" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="dp-output" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y5cnJMTFx4WiCSi28snh-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="aplica función preprocessing sobre batches distribuidos" vertex="1">
+          <mxGeometry height="30" width="130" x="1660" y="640" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Training internals" id="training-internals-detail">
+    <mxGraphModel dx="1945" dy="986" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tr-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#172554;" value="Training internals - detalle" vertex="1">
+          <mxGeometry height="40" width="980" x="360" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#475569;" value="Como el notebook convierte datasets procesados en un modelo entrenado, metricas y checkpoint" vertex="1">
+          <mxGeometry height="30" width="980" x="360" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-input" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Entrada desde preprocessing&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;train_ds / val_ds con text, targets, ids, masks&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="270" x="70" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-seeds-load" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#0c4a6e;fontStyle=1;arcSize=8;spacing=10;" value="Setup reproducible&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;set_seeds(), load_data(), CUDA cleanup&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="240" x="400" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-custom-preprocessor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="CustomPreprocessor&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;fit(): aprende class_to_index&lt;br&gt;transform(): aplica preprocess a Ray Dataset&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="280" x="700" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-materialized" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Datasets materializados&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;train_ds.materialize(), val_ds.materialize()&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="270" x="1080" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-model-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#eef2ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;rounded=0;" value="Componentes PyTorch" vertex="1">
+          <mxGeometry height="550" width="570" x="70" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-bert" parent="tr-model-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="BertModel SciBERT&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;allenai/scibert_scivocab_uncased&lt;br&gt;embedding_dim = hidden_size&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="210" x="35" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-finetuned" parent="tr-model-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="FinetunedLLM&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;SciBERT pool output -&gt; dropout -&gt; Linear(num_classes)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="210" x="320" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-collate" parent="tr-model-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="collate_fn&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;ids/masks/targets -&gt; torch tensors en get_device()&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="90" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-loss" parent="tr-model-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="Training components&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;class weights, loss_fn, optimizer, scheduler&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="240" x="170" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-bert-finetuned" edge="1" parent="tr-model-lane" source="tr-bert" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#4f46e5;" target="tr-finetuned" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-collate-loss" edge="1" parent="tr-model-lane" source="tr-collate" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#4f46e5;fontColor=#312e81;fontSize=11;" target="tr-loss" value="batches">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-finetuned-loss" edge="1" parent="tr-model-lane" source="tr-finetuned" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#4f46e5;fontColor=#312e81;fontSize=11;" target="tr-loss" value="logits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-pad" parent="tr-model-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontStyle=1;arcSize=8;spacing=10;" value="pad_array&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Normaliza largo de ids/masks dentro del batch&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="35" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-pad-collate" edge="1" parent="tr-model-lane" source="tr-pad" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#4f46e5;" target="tr-collate" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_VLc-C1WpxDoy8TRqSaT-1" parent="tr-model-lane" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;1. Toma la salida pooled de SciBERT.&lt;/div&gt;&lt;div&gt;2. Aplica dropout.&lt;/div&gt;&lt;div&gt;3. Usa una capa `Linear(num_classes)` para clasificar.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="96" width="120" x="420" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-loop-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#f0f9ff;strokeColor=#0284c7;fontColor=#0c4a6e;fontStyle=1;rounded=0;" value="Loop por worker" vertex="1">
+          <mxGeometry height="530" width="480" x="670" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-config" parent="tr-loop-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#0c4a6e;fontStyle=1;arcSize=8;spacing=10;" value="train_loop_config&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;dropout_p, lr, lr_factor, lr_patience, num_epochs, batch_size, num_classes&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="400" x="40" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-loop-worker" parent="tr-loop-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#0c4a6e;fontStyle=1;arcSize=8;spacing=10;" value="train_loop_per_worker(config)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Inicializa modelo, optimizer, scheduler y ejecuta epochs&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="400" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-train-step" parent="tr-loop-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#0c4a6e;fontStyle=1;arcSize=8;spacing=10;" value="train_step&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;iter_torch_batches -&gt; forward -&gt; loss -&gt; backward -&gt; optimizer.step&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="180" x="40" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-eval-step" parent="tr-loop-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#0c4a6e;fontStyle=1;arcSize=8;spacing=10;" value="eval_step&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;inference_mode -&gt; val_loss, y_true, y_pred&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="180" x="260" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-config-loop" edge="1" parent="tr-loop-lane" source="tr-config" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;" target="tr-loop-worker" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-loop-train" edge="1" parent="tr-loop-lane" source="tr-loop-worker" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;fontColor=#0c4a6e;fontSize=11;" target="tr-train-step" value="por epoch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-loop-eval" edge="1" parent="tr-loop-lane" source="tr-loop-worker" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;fontColor=#0c4a6e;fontSize=11;" target="tr-eval-step" value="por epoch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_VLc-C1WpxDoy8TRqSaT-2" parent="tr-loop-lane" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="itera sobre batches, ejecuta forward pass, calcula loss, hace backward y actualiza parametros" vertex="1">
+          <mxGeometry height="59" width="180" x="40" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="_VLc-C1WpxDoy8TRqSaT-3" parent="tr-loop-lane" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="ejecuta inferencia sobre validación, calcula val_loss. y_true, y_pred" vertex="1">
+          <mxGeometry height="59" width="180" x="260" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-ray-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;rounded=0;" value="Orquestacion Ray Train" vertex="1">
+          <mxGeometry height="540" width="570" x="1200" y="300" as="geometry">
+            <mxRectangle height="30" width="170" x="1200" y="300" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tr-scaling" parent="tr-ray-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="ScalingConfig&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;num_workers, CPU/GPU por worker&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="145" x="367.5" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-runconfig" parent="tr-ray-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="RunConfig&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;storage_path=EFS_DIR, CheckpointConfig best val_loss&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="145" x="400" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-dataconfig" parent="tr-ray-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="DataConfig&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;datasets_to_split=[&#39;train&#39;], preserve_order&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="145" x="200" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-trainer" parent="tr-ray-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="TorchTrainer&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;loop + configs + datasets + metadata class_to_index&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="145" x="180" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-fit" parent="tr-ray-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="trainer.fit()&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Ejecuta entrenamiento, reporta metricas, guarda checkpoints&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="230" x="137.5" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-scaling-trainer" edge="1" parent="tr-ray-lane" source="tr-scaling" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="tr-trainer" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-runconfig-trainer" edge="1" parent="tr-ray-lane" source="tr-runconfig" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="tr-trainer" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-dataconfig-trainer" edge="1" parent="tr-ray-lane" source="tr-dataconfig" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="tr-trainer" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-trainer-fit" edge="1" parent="tr-ray-lane" source="tr-trainer" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="tr-fit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_VLc-C1WpxDoy8TRqSaT-4" parent="tr-ray-lane" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Ray Train envuelve el loop Pytorch para distribuir ejecución, datos y checkpoints" vertex="1">
+          <mxGeometry height="60" width="120" x="330" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-output-metrics" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="results.metrics_dataframe&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Metricas por epoch para inspeccion y tracking&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="1050" y="912.5" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-output-checkpoint" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="results.best_checkpoints&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Mejor checkpoint segun val_loss; alimenta evaluation e inference&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="1430" y="912.5" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#334155;dashed=1;arcSize=8;spacing=10;align=left;" value="Nota de lectura&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;El modelo y el loop son PyTorch. Ray Train envuelve ese loop para distribuir datos, workers, checkpoints y resultados.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="360" x="70" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-input-setup" edge="1" parent="1" source="tr-input" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="tr-seeds-load" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-setup-preprocessor" edge="1" parent="1" source="tr-seeds-load" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="tr-custom-preprocessor" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-preprocessor-materialized" edge="1" parent="1" source="tr-custom-preprocessor" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#7c3aed;fontColor=#3b0764;fontSize=11;" target="tr-materialized" value="fit/transform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-pytorch-loop" edge="1" parent="1" source="tr-loss" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#4f46e5;fontColor=#312e81;fontSize=11;" target="tr-loop-worker" value="usa modelo + collate + loss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-materialized-trainer" edge="1" parent="1" source="tr-materialized" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="tr-trainer" value="datasets train/val">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-loop-trainer" edge="1" parent="1" source="tr-loop-worker" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#0284c7;fontColor=#0c4a6e;fontSize=11;" target="tr-trainer" value="train_loop_per_worker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-fit-metrics" edge="1" parent="1" source="tr-fit" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="tr-output-metrics" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr-e-fit-checkpoint" edge="1" parent="1" source="tr-fit" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="tr-output-checkpoint" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Evaluation diagnostics" id="evaluation-diagnostics-detail">
+    <mxGraphModel dx="1945" dy="986" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ev-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#172554;" value="Evaluation diagnostics - detalle" vertex="1">
+          <mxGeometry height="40" width="980" x="410" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#475569;" value="Como el notebook convierte un checkpoint entrenado en metricas, errores accionables, explicaciones y pruebas de comportamiento" vertex="1">
+          <mxGeometry height="30" width="980" x="410" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-input-checkpoint" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="best_checkpoint / run_id&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Sale de Ray Train, Ray Tune o MLflow sorted runs&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="280" x="70" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-input-test" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="test_ds&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Split retenido; contiene texto/tag crudo antes del preprocessor&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="260" x="430" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-guiding-question" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#0891b2;fontColor=#164e63;fontStyle=1;arcSize=8;spacing=10;" value="Pregunta guia&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;No solo saber el score global: entender donde falla, por que falla y si el modelo se comporta como esperamos&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="420" x="760" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-predictor-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;rounded=0;" value="Prediccion y probabilidades" vertex="1">
+          <mxGeometry height="510" width="430" x="70" y="305" as="geometry">
+            <mxRectangle height="30" width="190" x="70" y="305" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ev-from-checkpoint" parent="ev-predictor-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="TorchPredictor.from_checkpoint&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Restaura preprocessor + modelo finetuned&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="320" x="55" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-preprocess-test" parent="ev-predictor-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="preprocessor.transform(test_ds)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Aplica limpieza, label encoding y tokenizer al split de prueba&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="320" x="55" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-predict-dataset" parent="ev-predictor-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="predict_dataset / predict_proba&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Produce y_pred y matriz y_prob por clase&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="320" x="55" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-prediction-artifacts" parent="ev-predictor-lane" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Artefactos de evaluacion&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;y_true, y_pred, y_prob, class names&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="300" x="65" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-from-preprocess" edge="1" parent="ev-predictor-lane" source="ev-from-checkpoint" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="ev-preprocess-test" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-preprocess-predict" edge="1" parent="ev-predictor-lane" source="ev-preprocess-test" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="ev-predict-dataset" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-predict-artifacts" edge="1" parent="ev-predictor-lane" source="ev-predict-dataset" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="ev-prediction-artifacts" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-metrics-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#fff7ed;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;rounded=0;" value="Metricas y matrices" vertex="1">
+          <mxGeometry height="510" width="430" x="560" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-coarse" parent="ev-metrics-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="Coarse-grained metrics&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Precision, recall, F1 agregados sobre test_ds&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="310" x="60" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-fine" parent="ev-metrics-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="Fine-grained metrics&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;classification_report por tag/clase&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="310" x="60" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-confusion" parent="ev-metrics-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="Confusion matrix&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Cruza clases reales vs predichas para encontrar pares problematicos&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="310" x="60" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-metric-output" parent="ev-metrics-lane" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Lectura de performance&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Score global + clases debiles + confusiones frecuentes&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="300" x="65" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-coarse-fine" edge="1" parent="ev-metrics-lane" source="ev-coarse" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;" target="ev-fine" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-fine-confusion" edge="1" parent="ev-metrics-lane" source="ev-fine" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;" target="ev-confusion" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-confusion-output" edge="1" parent="ev-metrics-lane" source="ev-confusion" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;" target="ev-metric-output" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-errors-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#fef2f2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;rounded=0;" value="Analisis de errores" vertex="1">
+          <mxGeometry height="510" width="430" x="1050" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-low-confidence" parent="ev-errors-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="Low-confidence correct class&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Filtra ejemplos donde probabilidad de la clase real cae bajo un threshold&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="320" x="55" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-cleanlab" parent="ev-errors-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="Confidence learning / cleanlab&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;find_label_issues detecta ejemplos sospechosos o mal etiquetados&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="320" x="55" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-slices" parent="ev-errors-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="Slice metrics&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;nlp_llm, short_text y otros segmentos para encontrar fallas sistematicas&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="320" x="55" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-error-output" parent="ev-errors-lane" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Errores accionables&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Casos a revisar, etiquetas dudosas, slices debiles&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="300" x="65" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-low-cleanlab" edge="1" parent="ev-errors-lane" source="ev-low-confidence" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#dc2626;" target="ev-cleanlab" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-cleanlab-slices" edge="1" parent="ev-errors-lane" source="ev-cleanlab" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#dc2626;" target="ev-slices" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-slices-output" edge="1" parent="ev-errors-lane" source="ev-slices" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#dc2626;" target="ev-error-output" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-interpret-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#fdf4ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;rounded=0;" value="Interpretabilidad y comportamiento" vertex="1">
+          <mxGeometry height="185" width="795" x="495" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-lime" parent="ev-interpret-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fae8ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;arcSize=8;spacing=10;" value="LIME text explanation&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;classifier_fn + LimeTextExplainer explican tokens que empujan una prediccion&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="250" x="45" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-behavioral" parent="ev-interpret-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fae8ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;arcSize=8;spacing=10;" value="Behavioral testing&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Casos construidos para validar invariancias, expectativas y regresiones&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="250" x="465" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-lime-behavioral" edge="1" parent="ev-interpret-lane" source="ev-lime" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#c026d3;fontColor=#701a75;fontSize=11;" target="ev-behavioral" value="evidencia complementaria">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-next-actions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#334155;dashed=1;arcSize=8;spacing=10;align=left;" value="Nota de lectura&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;La evaluacion progresa de metricas resumidas a evidencia concreta: clases debiles, ejemplos sospechosos, segmentos donde falla y pruebas que se pueden repetir antes de servir el modelo.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="390" x="70" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-serving-bridge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="Decision para serving&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Metricas aceptables + threshold razonable + errores entendidos antes de exponer FastAPI/Ray Serve&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="360" x="1415" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-checkpoint-predictor" edge="1" parent="1" source="ev-input-checkpoint" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ev-from-checkpoint" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-test-preprocess" edge="1" parent="1" source="ev-input-test" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="ev-preprocess-test" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-artifacts-metrics" edge="1" parent="1" source="ev-prediction-artifacts" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="ev-coarse" value="y_true / y_pred">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-artifacts-errors" edge="1" parent="1" source="ev-prediction-artifacts" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="ev-low-confidence" value="y_prob">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-metrics-lime" edge="1" parent="1" source="ev-metric-output" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#ea580c;fontColor=#7c2d12;fontSize=11;" target="ev-lime" value="casos a explicar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-errors-behavioral" edge="1" parent="1" source="ev-error-output" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#dc2626;fontColor=#7f1d1d;fontSize=11;" target="ev-behavioral" value="reglas de prueba">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-errors-serving" edge="1" parent="1" source="ev-error-output" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="ev-serving-bridge" value="threshold / fallback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-e-behavioral-serving" edge="1" parent="1" source="ev-behavioral" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="ev-serving-bridge" value="criterios de aceptacion">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Experiment tracking &amp; tuning" id="experiment-tracking-tuning-detail">
+    <mxGraphModel dx="1885" dy="1117" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="et-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#172554;" value="Experiment tracking &amp; tuning - detalle" vertex="1">
+          <mxGeometry height="40" width="1050" x="425" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="et-subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#475569;" value="Como el notebook registra experimentos con MLflow, ejecuta trials con Ray Tune/HyperOpt y recupera el mejor checkpoint" vertex="1">
+          <mxGeometry height="30" width="1050" x="425" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="et-input-training" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Entrada desde training&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;train_loop_per_worker, train_loop_config, scaling_config, checkpoint_config, train_ds/val_ds&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="360" x="80" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="et-question" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#0891b2;fontColor=#164e63;fontStyle=1;arcSize=8;spacing=10;" value="Pregunta guia&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Como comparar corridas, reproducir resultados y elegir el checkpoint que usaran Evaluation y Serving&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="430" x="520" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="et-output-checkpoint" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Salida compartida&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;best_run / best_trial, run_id, best_checkpoint, TorchPredictor&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="370" x="1570" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="et-downstream" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="Alimenta secciones posteriores&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Evaluation diagnostics y Serving path consumen el predictor/checkpoint seleccionado&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="360" x="1575" y="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="et-mlflow-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#fdf4ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;rounded=0;" value="MLflow tracking setup" vertex="1">
+          <mxGeometry height="610" width="410" x="70" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="et-model-registry" parent="et-mlflow-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fae8ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;arcSize=8;spacing=10;" value="MODEL_REGISTRY&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Path(f&quot;{EFS_DIR}/mlflow&quot;); crea tracking store local&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="55" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="et-tracking-uri" parent="et-mlflow-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fae8ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;arcSize=8;spacing=10;" value="MLFLOW_TRACKING_URI&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;file://.../efs/mlflow; mlflow.set_tracking_uri()&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="55" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="et-experiment-name" parent="et-mlflow-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fae8ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;arcSize=8;spacing=10;" value="experiment_name&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;llm-{int(time.time())}; agrupa runs de tracking y tuning&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="55" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="et-mlflow-callback" parent="et-mlflow-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fae8ff;strokeColor=#c026d3;fontColor=#701a75;fontStyle=1;arcSize=8;spacing=10;" value="MLflowLoggerCallback&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;tracking_uri, experiment_name, save_artifact=True&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="55" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-registry-uri" edge="1" parent="et-mlflow-lane" source="et-model-registry" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#c026d3;" target="et-tracking-uri" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-uri-exp" edge="1" parent="et-mlflow-lane" source="et-tracking-uri" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#c026d3;" target="et-experiment-name" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-exp-callback" edge="1" parent="et-mlflow-lane" source="et-experiment-name" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#c026d3;" target="et-mlflow-callback" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9o3YJbCaGQHNo7bmsYxc-1" parent="et-mlflow-lane" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="conecta Ray con MLflow" vertex="1">
+          <mxGeometry height="30" width="150" x="55" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="et-run-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;rounded=0;" value="Entrenamiento registrado" vertex="1">
+          <mxGeometry height="610" width="420" x="540" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="et-run-config" parent="et-run-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="RunConfig con callback&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;callbacks=[mlflow_callback], checkpoint_config, storage_path/local_dir&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="315" x="55" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="et-trainer-mlflow" parent="et-run-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="TorchTrainer + datasets&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Mismo loop de entrenamiento, ahora con logging automatico&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="315" x="55" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="et-fit-mlflow" parent="et-run-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="trainer.fit()&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;train.report envia&lt;br&gt;&amp;nbsp;epoch, lr, train_loss, val_loss y checkpoint&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="315" x="55" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="et-single-run" parent="et-run-lane" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Run MLflow normal&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Una corrida con hiperparametros manuales para comparar y reproducir&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="300" x="60" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-runconfig-trainer" edge="1" parent="et-run-lane" source="et-run-config" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="et-trainer-mlflow" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-trainer-fit" edge="1" parent="et-run-lane" source="et-trainer-mlflow" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="et-fit-mlflow" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-fit-single" edge="1" parent="et-run-lane" source="et-fit-mlflow" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="et-single-run" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-tune-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#f5f3ff;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;rounded=0;" value="Ray Tune + HyperOpt" vertex="1">
+          <mxGeometry height="610" width="500" x="1020" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="et-num-runs" parent="et-tune-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="num_runs&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Cantidad de trials a ejecutar; en el notebook actual: 10&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="185" x="40" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="et-initial-params" parent="et-tune-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="initial_params&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;dropout_p=0.5, lr=1e-4, lr_factor=0.8, lr_patience=3&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="220" x="250" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="et-param-space" parent="et-tune-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="param_space&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;tune.uniform/loguniform para&lt;br&gt;&amp;nbsp;dropout_p, lr, lr_factor, lr_patience&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="390" x="55" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="et-hyperopt" parent="et-tune-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="HyperOptSearch + ConcurrencyLimiter&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Busca combinaciones dentro del espacio y limita trials concurrentes&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="390" x="55" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="et-scheduler" parent="et-tune-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="AsyncHyperBandScheduler&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Usa val_loss para priorizar o detener trials segun progreso&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="185" x="55" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="et-tuner" parent="et-tune-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#3b0764;fontStyle=1;arcSize=8;spacing=10;" value="Tuner.fit()&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Ejecuta trials; cada trial queda registrado como run MLflow&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="185" x="267.5" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-init-space" edge="1" parent="et-tune-lane" source="et-initial-params" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#7c3aed;" target="et-param-space" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-runs-space" edge="1" parent="et-tune-lane" source="et-num-runs" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#7c3aed;" target="et-param-space" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-space-hyperopt" edge="1" parent="et-tune-lane" source="et-param-space" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#7c3aed;" target="et-hyperopt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-hyperopt-tuner" edge="1" parent="et-tune-lane" source="et-hyperopt" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#7c3aed;" target="et-tuner" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-scheduler-tuner" edge="1" parent="et-tune-lane" source="et-scheduler" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#7c3aed;" target="et-tuner" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-select-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#fff7ed;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;rounded=0;" value="Comparacion, dashboard y loading" vertex="1">
+          <mxGeometry height="560" width="500" x="1590" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="et-search-runs" parent="et-select-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="mlflow.search_runs&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Ordena runs por metrics.val_loss ASC&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="245" x="42.5" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="et-dashboard" parent="et-select-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="MLflow dashboard&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;mlflow server -p 8080; revisa params, metrics, artifacts y plots&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="245" x="230" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="et-best-trial" parent="et-select-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="best_run / best_trial&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Selecciona mejor corrida por val_loss; inspecciona metrics_dataframe&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="245" x="42.5" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="et-get-checkpoint" parent="et-select-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;arcSize=8;spacing=10;" value="get_best_checkpoint(run_id)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;mlflow.get_run -&gt; artifact_uri -&gt; Result.from_path -&gt; best_checkpoints[0]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="245" x="42.5" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-search-dashboard" edge="1" parent="et-select-lane" source="et-search-runs" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#ea580c;fontColor=#7c2d12;fontSize=11;" target="et-dashboard" value="visualiza">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-search-best" edge="1" parent="et-select-lane" source="et-search-runs" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;" target="et-best-trial" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-best-checkpoint" edge="1" parent="et-select-lane" source="et-best-trial" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#ea580c;" target="et-get-checkpoint" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#334155;dashed=1;arcSize=8;spacing=10;align=left;" value="Nota de lectura&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;MLflow no entrena: registra. Ray Train entrena una corrida normal; Ray Tune ejecuta N trials. El callback hace que ambos aparezcan como runs comparables dentro del mismo experimento.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="500" x="80" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="et-trials-output" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Artefactos registrados&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;params, metrics por epoch, progress.csv, result.json, checkpoints y artifact_uri&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="360" x="1060" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="et-final-predictor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;arcSize=8;spacing=10;" value="TorchPredictor.from_checkpoint&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Reconstruye modelo + CustomPreprocessor para evaluar o servir&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="360" x="1575" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-input-runconfig" edge="1" parent="1" source="et-input-training" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="et-run-config" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-callback-runconfig" edge="1" parent="1" source="et-mlflow-callback" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#c026d3;fontColor=#701a75;fontSize=11;" target="et-run-config" value="callback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-callback-tuner" edge="1" parent="1" source="et-mlflow-callback" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#c026d3;fontColor=#701a75;fontSize=11;edgeStyle=orthogonalEdgeStyle;" target="et-tuner" value="log de trials">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="275" y="880.07" />
+              <mxPoint x="1382.47" y="880.07" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="et-e-single-search" edge="1" parent="1" source="et-single-run" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="et-search-runs" value="run normal">
+          <mxGeometry relative="1" x="-0.6759" y="1" as="geometry">
+            <mxPoint x="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="et-e-tuner-search" edge="1" parent="1" source="et-tuner" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="et-search-runs" value="N trial runs">
+          <mxGeometry relative="1" x="-0.2155" y="-10" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="et-e-run-artifacts" edge="1" parent="1" source="et-single-run" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#64748b;" target="et-trials-output" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-tune-artifacts" edge="1" parent="1" source="et-tuner" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#64748b;" target="et-trials-output" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-checkpoint-output" edge="1" parent="1" source="et-get-checkpoint" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="et-output-checkpoint" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-output-predictor" edge="1" parent="1" source="et-output-checkpoint" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="et-final-predictor" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="et-e-predictor-downstream" edge="1" parent="1" source="et-final-predictor" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#16a34a;fontColor=#14532d;fontSize=11;" target="et-downstream" value="predictor/checkpoint">
+          <mxGeometry relative="1" x="-0.2081" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Serving path" id="serving-path-detail">
+    <mxGraphModel dx="1885" dy="1117" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sv-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#172554;" value="Serving path - detalle" vertex="1">
+          <mxGeometry height="40" width="980" x="410" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#475569;" value="Como el notebook pasa del mejor run/checkpoint a inferencia batch y API online con FastAPI + Ray Serve" vertex="1">
+          <mxGeometry height="30" width="980" x="410" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-run-id" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="run_id seleccionado&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;sorted_runs.iloc[0].run_id desde MLflow&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="280" x="80" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-best-checkpoint" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="best_checkpoint&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;get_best_checkpoint(run_id) recupera el artefacto entrenado&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="430" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-predictor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="TorchPredictor.from_checkpoint&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Carga modelo + preprocessor; CPU para serving online&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="330" x="800" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-guiding-question" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#0891b2;fontColor=#164e63;fontStyle=1;arcSize=8;spacing=10;" value="Pregunta guia&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Usar el mismo predictor para dos superficies: procesamiento offline masivo y predicciones HTTP de baja latencia&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="430" x="1220" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-run-checkpoint" edge="1" parent="1" source="sv-run-id" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="sv-best-checkpoint" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-checkpoint-predictor" edge="1" parent="1" source="sv-best-checkpoint" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="sv-predictor" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-batch-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;rounded=0;" value="Batch inference offline" vertex="1">
+          <mxGeometry height="560" width="430" x="60" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-test-ds" parent="sv-batch-lane" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="test_ds&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Dataset de prueba o cualquier Ray Dataset para inferencia offline&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="65" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-batch-preprocess" parent="sv-batch-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;arcSize=8;spacing=10;" value="preprocessor.transform(test_ds)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Convierte registros crudos a ids/masks/targets tokenizados&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="65" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-batch-predict" parent="sv-batch-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;arcSize=8;spacing=10;" value="predictor.predict_dataset&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;batch_size=128; ejecuta inferencia distribuida sobre Ray Dataset&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="300" x="65" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-batch-output" parent="sv-batch-lane" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Predicciones offline&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Salida por registros para evaluacion, reportes o pipelines batch&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="300" x="65" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-test-preprocess" edge="1" parent="sv-batch-lane" source="sv-test-ds" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#16a34a;" target="sv-batch-preprocess" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-batch-preprocess-predict" edge="1" parent="sv-batch-lane" source="sv-batch-preprocess" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#16a34a;" target="sv-batch-predict" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-batch-predict-output" edge="1" parent="sv-batch-lane" source="sv-batch-predict" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#16a34a;" target="sv-batch-output" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-api-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;rounded=0;" value="Online inference base" vertex="1">
+          <mxGeometry height="630" width="560" x="540" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-fastapi" parent="sv-api-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="FastAPI app&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;title=Made With ML; endpoint POST /predict/&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="50" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-ray-serve" parent="sv-api-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="@serve.deployment + @serve.ingress&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;num_replicas=1; ray_actor_options CPU/GPU&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-model-deployment" parent="sv-api-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="ModelDeployment.__init__&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;set_tracking_uri, get_best_checkpoint, predictor en CPU&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="355" x="100" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-post-request" parent="sv-api-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="POST /predict/&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;request.json() con title + description&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="200" x="50" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-sample-ds" parent="sv-api-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="ray.data.from_items&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Construye sample_ds con un registro y tag vacio&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="210" x="295" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-predict-proba" parent="sv-api-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;arcSize=8;spacing=10;" value="predict_proba(sample_ds)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Devuelve prediction + probabilities por clase&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="355" x="120" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-fastapi-serve" edge="1" parent="sv-api-lane" source="sv-fastapi" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="sv-ray-serve" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-serve-deployment" edge="1" parent="sv-api-lane" source="sv-ray-serve" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="sv-model-deployment" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-post-sample" edge="1" parent="sv-api-lane" source="sv-post-request" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="sv-sample-ds" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-sample-proba" edge="1" parent="sv-api-lane" source="sv-sample-ds" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#2563eb;" target="sv-predict-proba" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-robust-lane" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#fef2f2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;rounded=0;" value="Custom logic robusta" vertex="1">
+          <mxGeometry height="600" width="520" x="1160" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-overconfidence" parent="sv-robust-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="Problema: overconfidence&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;El modelo siempre predice alguna clase, incluso con ruido&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="360" x="80" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-robust-deployment" parent="sv-robust-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="ModelDeploymentRobust&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Agrega threshold=0.9 al deployment base&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="360" x="80" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-threshold-check" parent="sv-robust-lane" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;spacing=10;" value="prob[pred] &lt; threshold?" vertex="1">
+          <mxGeometry height="115" width="170" x="175" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-return-other" parent="sv-robust-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="prediction = other&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Fallback para entradas inseguras o ruido&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="205" x="37.5" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-return-original" parent="sv-robust-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;arcSize=8;spacing=10;" value="mantener prediction&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Respuesta normal cuando hay confianza suficiente&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="205" x="277.5" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-overconf-robust" edge="1" parent="sv-robust-lane" source="sv-overconfidence" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#dc2626;" target="sv-robust-deployment" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-robust-threshold" edge="1" parent="sv-robust-lane" source="sv-robust-deployment" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#dc2626;" target="sv-threshold-check" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-threshold-other" edge="1" parent="sv-robust-lane" source="sv-threshold-check" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#dc2626;fontColor=#7f1d1d;fontSize=11;" target="sv-return-other" value="si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-threshold-original" edge="1" parent="sv-robust-lane" source="sv-threshold-check" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#dc2626;fontColor=#7f1d1d;fontSize=11;" target="sv-return-original" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-query" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Cliente / requests.post&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;http://127.0.0.1:8000/predict/ con JSON title + description&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="330" x="330" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-response" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;spacing=10;" value="Respuesta JSON&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;{results: [{prediction, probabilities}]}&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="330" x="1210" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#334155;dashed=1;arcSize=8;spacing=10;align=left;" value="Nota de lectura&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Serving reutiliza los contratos anteriores: run_id/checkpoint, TorchPredictor, preprocessor y predict_proba. Lo nuevo es la superficie de ejecucion: batch Ray Dataset o endpoint HTTP con Ray Serve.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="430" x="70" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-predictor-batch" edge="1" parent="1" source="sv-predictor" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="sv-batch-preprocess" value="offline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-predictor-online" edge="1" parent="1" source="sv-predictor" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="sv-model-deployment" value="online">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-query-post" edge="1" parent="1" source="sv-query" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="sv-post-request" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-proba-robust" edge="1" parent="1" source="sv-predict-proba" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;fontColor=#334155;fontSize=11;" target="sv-threshold-check" value="prediction + probabilities">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-base-response" edge="1" parent="1" source="sv-predict-proba" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=11;" target="sv-response" value="deployment base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-other-response" edge="1" parent="1" source="sv-return-other" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="sv-response" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sv-e-original-response" edge="1" parent="1" source="sv-return-original" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#64748b;" target="sv-response" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

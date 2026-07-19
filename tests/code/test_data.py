@@ -1,6 +1,5 @@
 import pandas as pd
 import pytest
-import ray
 
 from madewithml import data
 
@@ -18,13 +17,17 @@ def class_to_index():
     return class_to_index
 
 
+@pytest.mark.ray
 def test_load_data(dataset_loc):
     num_samples = 10
     ds = data.load_data(dataset_loc=dataset_loc, num_samples=num_samples)
     assert ds.count() == num_samples
 
 
+@pytest.mark.ray
 def test_stratify_split():
+    import ray
+
     n_per_class = 10
     targets = n_per_class * ["c1"] + n_per_class * ["c2"]
     ds = ray.data.from_items([dict(target=t) for t in targets])
@@ -46,12 +49,19 @@ def test_clean_text(text, sw, clean_text):
     assert data.clean_text(text=text, stopwords=sw) == clean_text
 
 
-def test_preprocess(df, class_to_index):
+def test_preprocess(df, class_to_index, monkeypatch):
+    def mock_tokenize(batch):
+        assert batch["text"].tolist() == ["a0 b0"]
+        assert batch["tag"].tolist() == [0]
+        return {"ids": [1], "masks": [1], "targets": [0]}
+
+    monkeypatch.setattr(data, "tokenize", mock_tokenize)
     assert "text" not in df.columns
     outputs = data.preprocess(df, class_to_index=class_to_index)
     assert set(outputs) == {"ids", "masks", "targets"}
 
 
+@pytest.mark.ray
 def test_fit_transform(dataset_loc, preprocessor):
     ds = data.load_data(dataset_loc=dataset_loc)
     preprocessor = preprocessor.fit(ds)

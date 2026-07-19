@@ -4,7 +4,7 @@ import nbformat
 
 
 def clear_execution_numbers(nb_path):
-    with open(nb_path, "r", encoding="utf-8") as f:
+    with open(nb_path, encoding="utf-8") as f:
         nb = nbformat.read(f, as_version=4)
     for cell in nb["cells"]:
         if cell["cell_type"] == "code":

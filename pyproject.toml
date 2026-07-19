@@ -39,6 +39,10 @@ py39plus = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = "test_*.py"
+markers = [
+    "ray: tests that initialize Ray; run with --run-ray or --run-training",
+    "training: distributed Ray training/tuning tests; run with --run-training",
+]
 
 # Pytest cov
 [tool.coverage.run]

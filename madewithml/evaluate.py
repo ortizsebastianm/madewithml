@@ -1,7 +1,7 @@
+import atexit
 import datetime
 import json
 from collections import OrderedDict
-from typing import Dict
 
 import numpy as np
 import ray
@@ -10,9 +10,8 @@ import typer
 from ray.data import Dataset
 from sklearn.metrics import precision_recall_fscore_support
 from snorkel.slicing import PandasSFApplier, slicing_function
-from typing_extensions import Annotated
 
-from madewithml import predict, utils
+from madewithml import predict, runtime, utils
 from madewithml.config import logger
 from madewithml.predict import TorchPredictor
 
@@ -20,7 +19,7 @@ from madewithml.predict import TorchPredictor
 app = typer.Typer()
 
 
-def get_overall_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict:  # pragma: no cover, eval workload
+def get_overall_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:  # pragma: no cover, eval workload
     """Get overall performance metrics.
 
     Args:
@@ -40,7 +39,7 @@ def get_overall_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict:  # prag
     return overall_metrics
 
 
-def get_per_class_metrics(y_true: np.ndarray, y_pred: np.ndarray, class_to_index: Dict) -> Dict:  # pragma: no cover, eval workload
+def get_per_class_metrics(y_true: np.ndarray, y_pred: np.ndarray, class_to_index: dict) -> dict:  # pragma: no cover, eval workload
     """Get per class performance metrics.
 
     Args:
@@ -79,7 +78,7 @@ def short_text(x):  # pragma: no cover, eval workload
     return len(x.text.split()) < 8  # less than 8 words
 
 
-def get_slice_metrics(y_true: np.ndarray, y_pred: np.ndarray, ds: Dataset) -> Dict:  # pragma: no cover, eval workload
+def get_slice_metrics(y_true: np.ndarray, y_pred: np.ndarray, ds: Dataset) -> dict:  # pragma: no cover, eval workload
     """Get performance metrics for slices.
 
     Args:
@@ -107,10 +106,10 @@ def get_slice_metrics(y_true: np.ndarray, y_pred: np.ndarray, ds: Dataset) -> Di
 
 @app.command()
 def evaluate(
-    run_id: Annotated[str, typer.Option(help="id of the specific run to load from")] = None,
-    dataset_loc: Annotated[str, typer.Option(help="dataset (with labels) to evaluate on")] = None,
-    results_fp: Annotated[str, typer.Option(help="location to save evaluation results to")] = None,
-) -> Dict:  # pragma: no cover, eval workload
+    run_id: str = typer.Option(None, help="id of the specific run to load from"),
+    dataset_loc: str = typer.Option(None, help="dataset (with labels) to evaluate on"),
+    results_fp: str = typer.Option(None, help="location to save evaluation results to"),
+) -> dict:  # pragma: no cover, eval workload
     """Evaluate on the holdout dataset.
 
     Args:
@@ -121,7 +120,10 @@ def evaluate(
     Returns:
         Dict: model's performance metrics on the dataset.
     """
-    # Load
+    if not ray.is_initialized():
+        runtime.initialize_ray()
+        atexit.register(runtime.shutdown_ray)
+
     ds = ray.data.read_csv(dataset_loc)
     best_checkpoint = predict.get_best_checkpoint(run_id=run_id)
     predictor = TorchPredictor.from_checkpoint(best_checkpoint)
@@ -133,8 +135,7 @@ def evaluate(
     y_true = np.stack([item["targets"] for item in values])
 
     # y_pred
-    predictions = preprocessed_ds.map_batches(predictor).take_all()
-    y_pred = np.array([d["output"] for d in predictions])
+    y_pred = predictor.predict_dataset(preprocessed_ds)
 
     # Metrics
     metrics = {

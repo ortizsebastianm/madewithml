@@ -3,6 +3,7 @@ logs/
 stores/
 mlflow/
 results/
+runs/
 workspaces/
 efs/
 

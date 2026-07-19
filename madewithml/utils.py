@@ -1,16 +1,12 @@
 import json
 import os
 import random
-from typing import Any, Dict, List
+from typing import Any
 
 import numpy as np
 import torch
-from ray.data import DatasetContext
-from ray.train.torch import get_device
 
 from madewithml.config import mlflow
-
-DatasetContext.get_current().execution_options.preserve_order = True
 
 
 def set_seeds(seed: int = 42):
@@ -24,7 +20,13 @@ def set_seeds(seed: int = 42):
     os.environ["PYTHONHASHSEED"] = str(seed)
 
 
-def load_dict(path: str) -> Dict:
+def get_device():
+    from ray.train.torch import get_device as ray_get_device
+
+    return ray_get_device()
+
+
+def load_dict(path: str) -> dict:
     """Load a dictionary from a JSON's filepath.
 
     Args:
@@ -38,7 +40,7 @@ def load_dict(path: str) -> Dict:
     return d
 
 
-def save_dict(d: Dict, path: str, cls: Any = None, sortkeys: bool = False) -> None:
+def save_dict(d: dict, path: str, cls: Any = None, sortkeys: bool = False) -> None:
     """Save a dictionary to a specific location.
 
     Args:
@@ -73,7 +75,7 @@ def pad_array(arr: np.ndarray, dtype=np.int32) -> np.ndarray:
     return padded_arr
 
 
-def collate_fn(batch: Dict[str, np.ndarray]) -> Dict[str, torch.Tensor]:  # pragma: no cover, air internal
+def collate_fn(batch: dict[str, np.ndarray]) -> dict[str, torch.Tensor]:  # pragma: no cover, air internal
     """Convert a batch of numpy arrays to tensors (with appropriate padding).
 
     Args:
@@ -106,7 +108,7 @@ def get_run_id(experiment_name: str, trial_id: str) -> str:  # pragma: no cover,
     return run.run_id
 
 
-def dict_to_list(data: Dict, keys: List[str]) -> List[Dict[str, Any]]:
+def dict_to_list(data: dict, keys: list[str]) -> list[dict[str, Any]]:
     """Convert a dictionary to a list of dictionaries.
 
     Args:
